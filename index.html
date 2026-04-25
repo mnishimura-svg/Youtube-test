@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube キーワード検索 & タイムコード要約</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>YouTube キーワード検索 & タイムコード要約</h1>
+      <p class="sub">キーワード検索 → 動画一覧 → 字幕ベースのタイムコード要約 → コメント保存</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>検索設定</h2>
+        <div class="grid">
+          <label>
+            YouTube Data API Key
+            <input id="apiKey" type="password" placeholder="AIza..." />
+          </label>
+          <label>
+            キーワード
+            <input id="keyword" type="text" placeholder="例: JavaScript tutorial" />
+          </label>
+          <label>
+            最大件数
+            <input id="maxResults" type="number" min="1" max="25" value="8" />
+          </label>
+          <button id="searchBtn" class="btn-primary">検索する</button>
+        </div>
+        <p class="hint">
+          ※ 要約は公開字幕がある動画で生成できます。API Keyはブラウザ内でのみ利用されます（localStorageに保存）。
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>検索結果</h2>
+        <p id="status" class="status">キーワードを入力して検索してください。</p>
+        <div id="results" class="results"></div>
+      </section>
+
+      <section class="panel" id="detailPanel" hidden>
+        <h2>選択中の動画</h2>
+        <div id="videoMeta"></div>
+
+        <div class="actions">
+          <button id="loadSummaryBtn">字幕からタイムコード要約を作成</button>
+          <a id="openYoutube" target="_blank" rel="noopener noreferrer">YouTubeで開く</a>
+        </div>
+
+        <h3>タイムコード付き要約</h3>
+        <ul id="summaryList" class="summary-list"></ul>
+
+        <h3>コメント</h3>
+        <textarea id="commentInput" rows="4" placeholder="この動画へのメモやコメントを残せます"></textarea>
+        <div class="actions">
+          <button id="saveCommentBtn">コメント保存</button>
+          <button id="clearCommentBtn" class="btn-muted">コメント削除</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
